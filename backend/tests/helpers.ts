@@ -68,3 +68,8 @@ export async function nuevoToken(app: Express, email = 'maxi@mail.com') {
   const res = await request(app).post('/api/sesion').send({ email, password: 'clave1234' });
   return res.body.token as string;
 }
+
+/** Agrega un recordatorio (fechaHora en hora de Argentina, "AAAA-MM-DDTHH:mm"). */
+export function agregarRecordatorio(app: Express, token: string, ideaId: number, fechaHora: string) {
+  return request(app).post(`/api/ideas/${ideaId}/recordatorios`).set('Authorization', `Bearer ${token}`).send({ fechaHora });
+}
