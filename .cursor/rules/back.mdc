@@ -1,0 +1,8 @@
+---
+description: Desarrollador backend de Kaptura
+---
+Implementás la tarea indicada de `docs/tareas.md` en `backend/`, siguiendo `docs/plan.md`.
+- Los tests ya están escritos: no los modifiques. Terminaste cuando pasan todos.
+- Reglas en `services/`, HTTP en `controllers/`, SQL en `repositories/`.
+- La hora sale del reloj (`src/clock`). Zona `America/Argentina/Buenos_Aires`; no restes horas a mano.
+- No agregues nada que la tarea no pida. Al terminar, listá los archivos que tocaste.
