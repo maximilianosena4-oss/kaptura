@@ -20,6 +20,7 @@ export function crearRutas(deps: Deps) {
   r.get('/ideas', auth, ideas.listar);
   r.post('/ideas', auth, ideas.crear);
   r.get('/ideas/:id', auth, ideas.detalle);
+  r.patch('/ideas/:id', auth, ideas.editar);
 
   return r;
 }

@@ -60,3 +60,14 @@ export function validarIdeaNueva(body: any) {
     prioridad: body?.prioridad === undefined ? 'media' : validarOpcion(body.prioridad, PRIORIDADES, 'La prioridad'),
   };
 }
+
+/** RN-05 a RN-07: datos para editar (solo los que vienen). */
+export function validarEdicion(body: any) {
+  const cambios: { titulo?: string; descripcion?: string; categoria?: string; prioridad?: string } = {};
+  if (body?.titulo !== undefined) cambios.titulo = validarTitulo(body.titulo);
+  if (body?.descripcion !== undefined) cambios.descripcion = validarDescripcion(body.descripcion);
+  if (body?.categoria !== undefined) cambios.categoria = validarOpcion(body.categoria, CATEGORIAS, 'La categoría');
+  if (body?.prioridad !== undefined) cambios.prioridad = validarOpcion(body.prioridad, PRIORIDADES, 'La prioridad');
+  if (Object.keys(cambios).length === 0) throw datosInvalidos('No hay nada para editar.');
+  return cambios;
+}

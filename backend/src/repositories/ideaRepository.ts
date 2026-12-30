@@ -56,6 +56,15 @@ export const ideaRepository = {
     return r.rows[0];
   },
 
+  async editar(db: Db, usuarioId: number, id: number, d: { titulo: string; tituloNormalizado: string; descripcion: string; categoria: string; prioridad: string }, ahora: Date) {
+    const r = await db.query(
+      `UPDATE ideas SET titulo = $3, titulo_normalizado = $4, descripcion = $5, categoria = $6, prioridad = $7, actualizada_en = $8
+       WHERE id = $1 AND usuario_id = $2 RETURNING *`,
+      [id, usuarioId, d.titulo, d.tituloNormalizado, d.descripcion, d.categoria, d.prioridad, ahora],
+    );
+    return r.rows[0] as IdeaFila;
+  },
+
   /** ¿Hay otra idea activa (no descartada) con ese título normalizado? (RN-09) */
   async existeTituloActivo(db: Db, usuarioId: number, tituloNormalizado: string, excepto?: number) {
     const r = await db.query(
