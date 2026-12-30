@@ -4,6 +4,7 @@ services:
     name: kaptura-backend
     runtime: node
     plan: free
+    region: ohio # la misma región que la base en Neon, para que respondan rápido
     rootDir: backend
     buildCommand: npm install
     # Antes de arrancar se aplican las migraciones (crea las tablas en Neon la primera vez).

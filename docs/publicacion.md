@@ -7,7 +7,7 @@
 | Base de datos | PostgreSQL local | **Neon** |
 
 ## 1. Base de datos en Neon
-1. Crear un proyecto en Neon (región más cercana, por ejemplo São Paulo).
+1. Crear un proyecto en Neon (región Ohio, la misma que usa el backend en Render).
 2. Copiar la **cadena de conexión** (`postgresql://...neon.tech/neondb?sslmode=require`).
 3. (Opcional, para correr los tests contra la nube) crear una segunda base `kaptura_test` y usar su cadena en `backend/.env.test`.
 
