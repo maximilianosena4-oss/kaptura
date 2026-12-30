@@ -2,7 +2,9 @@ import type { Deps } from '../app.js';
 import { conflicto, noEncontrado, noPermitido } from '../errores.js';
 import { aJson, ideaRepository } from '../repositories/ideaRepository.js';
 import { normalizarTexto } from '../utils/normalizar.js';
-import { ESTADOS, validarEdicion, validarIdeaNueva, validarOpcion } from './validaciones.js';
+import { enTransaccion } from '../db/pool.js';
+import { MAXIMO_EN_DESARROLLO, puedeCambiar } from './estados.js';
+import { ESTADOS, type Estado, validarEdicion, validarIdeaNueva, validarOpcion, validarProximoPaso } from './validaciones.js';
 
 const ideaRepetida = () => conflicto('IDEA_REPETIDA', 'Ya tenés una idea activa con ese título.');
 
@@ -68,6 +70,35 @@ export function ideaService(deps: Deps) {
       } catch (e) {
         traducirRepetida(e);
       }
+    },
+
+    // HU-06 · RN-11, RN-12, RN-13
+    async cambiarEstado(usuarioId: number, id: number, body: any) {
+      const hacia = validarOpcion(body?.estado, ESTADOS, 'El estado');
+      return enTransaccion(deps.pool, async (tx) => {
+        // Primero se bloquea al usuario: si llegan dos pedidos a la vez, el segundo espera al primero.
+        await ideaRepository.bloquearUsuario(tx, usuarioId);
+        const idea = await ideaRepository.buscar(tx, usuarioId, id);
+        if (!idea) throw noEncontrado('La idea no existe.');
+        const desde = idea.estado as Estado;
+
+        if (!puedeCambiar(desde, hacia)) {
+          throw noPermitido('CAMBIO_NO_PERMITIDO', `No se puede pasar una idea de "${desde}" a "${hacia}".`);
+        }
+
+        let proximoPaso = idea.proximo_paso;
+        if (hacia === 'desarrollo') {
+          proximoPaso = validarProximoPaso(body?.proximoPaso);
+          const enDesarrollo = await ideaRepository.contarEnEstado(tx, usuarioId, 'desarrollo');
+          if (enDesarrollo >= MAXIMO_EN_DESARROLLO) {
+            throw conflicto('LIMITE_DESARROLLO', `Ya tenés ${MAXIMO_EN_DESARROLLO} ideas en desarrollo. Terminá o pausá alguna antes.`);
+          }
+        }
+        if (hacia === 'analisis') proximoPaso = null; // RN-13
+
+        const fila = await ideaRepository.cambiarEstado(tx, usuarioId, id, { estado: hacia, proximoPaso }, deps.reloj.ahora());
+        return aJson(fila);
+      });
     },
 
     async detalle(usuarioId: number, id: number) {

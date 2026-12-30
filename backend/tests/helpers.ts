@@ -49,3 +49,16 @@ export async function usuarioConToken(app: Express, email = 'maxi@mail.com') {
 export function crearIdea(app: Express, token: string, datos: Record<string, unknown>) {
   return request(app).post('/api/ideas').set('Authorization', `Bearer ${token}`).send(datos);
 }
+
+/** Cambia el estado de una idea por la API. */
+export function cambiarEstado(app: Express, token: string, id: number, estado: string, proximoPaso?: string) {
+  return request(app).post(`/api/ideas/${id}/estado`).set('Authorization', `Bearer ${token}`).send({ estado, proximoPaso });
+}
+
+/** Crea una idea y la lleva hasta desarrollo (nueva → análisis → desarrollo). */
+export async function ideaEnDesarrollo(app: Express, token: string, titulo: string) {
+  const idea = (await crearIdea(app, token, { titulo })).body;
+  await cambiarEstado(app, token, idea.id, 'analisis');
+  const res = await cambiarEstado(app, token, idea.id, 'desarrollo', 'Primer paso');
+  return res.body;
+}

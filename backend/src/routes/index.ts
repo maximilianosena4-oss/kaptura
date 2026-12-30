@@ -21,6 +21,7 @@ export function crearRutas(deps: Deps) {
   r.post('/ideas', auth, ideas.crear);
   r.get('/ideas/:id', auth, ideas.detalle);
   r.patch('/ideas/:id', auth, ideas.editar);
+  r.post('/ideas/:id/estado', auth, ideas.cambiarEstado);
 
   return r;
 }

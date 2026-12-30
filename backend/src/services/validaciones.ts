@@ -71,3 +71,13 @@ export function validarEdicion(body: any) {
   if (Object.keys(cambios).length === 0) throw datosInvalidos('No hay nada para editar.');
   return cambios;
 }
+
+// RN-13
+export function validarProximoPaso(valor: unknown) {
+  if (typeof valor !== 'string' || valor.trim() === '') {
+    throw datosInvalidos('Para pasar a desarrollo escribí el próximo paso.');
+  }
+  const paso = valor.trim();
+  largoEntre(paso, 3, 140, 'El próximo paso');
+  return paso;
+}

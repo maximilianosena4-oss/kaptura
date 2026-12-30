@@ -17,6 +17,9 @@ export function ideaController(deps: Deps) {
     async editar(req: Request, res: Response) {
       res.json(await servicio.editar(uid(req), idValido(String(req.params.id)), req.body));
     },
+    async cambiarEstado(req: Request, res: Response) {
+      res.json(await servicio.cambiarEstado(uid(req), idValido(String(req.params.id)), req.body));
+    },
     async detalle(req: Request, res: Response) {
       res.json(await servicio.detalle(uid(req), idValido(String(req.params.id))));
     },

@@ -65,6 +65,25 @@ export const ideaRepository = {
     return r.rows[0] as IdeaFila;
   },
 
+  /** Bloquea la fila del usuario hasta el fin de la transacción: los pedidos simultáneos del mismo usuario hacen fila (RN-12). */
+  async bloquearUsuario(db: Db, usuarioId: number) {
+    await db.query('SELECT id FROM usuarios WHERE id = $1 FOR UPDATE', [usuarioId]);
+  },
+
+  async contarEnEstado(db: Db, usuarioId: number, estado: string) {
+    const r = await db.query('SELECT count(*)::int AS n FROM ideas WHERE usuario_id = $1 AND estado = $2', [usuarioId, estado]);
+    return r.rows[0].n as number;
+  },
+
+  async cambiarEstado(db: Db, usuarioId: number, id: number, d: { estado: string; proximoPaso: string | null }, ahora: Date) {
+    const r = await db.query(
+      `UPDATE ideas SET estado = $3, proximo_paso = $4, actualizada_en = $5
+       WHERE id = $1 AND usuario_id = $2 RETURNING *`,
+      [id, usuarioId, d.estado, d.proximoPaso, ahora],
+    );
+    return r.rows[0] as IdeaFila;
+  },
+
   /** ¿Hay otra idea activa (no descartada) con ese título normalizado? (RN-09) */
   async existeTituloActivo(db: Db, usuarioId: number, tituloNormalizado: string, excepto?: number) {
     const r = await db.query(
