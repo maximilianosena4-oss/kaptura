@@ -3,14 +3,14 @@
 ## Qué es
 Kaptura es una app para **capturar ideas antes de que se olviden** y llevarlas paso a paso hasta hacerlas realidad (o descartarlas a conciencia).
 
-Arrancó como un formulario simple (TP 4: crear una idea). Para el proyecto final la llevamos a un sistema con usuarios, estados y recordatorios, con reglas claras.
+Arrancó como un formulario simple (TP 4: crear una idea). Para el proyecto final la llevé a un sistema con usuarios, estados y recordatorios, con reglas claras.
 
 ## El problema
-A mí (y a varios compañeros) nos pasa lo mismo: anotamos ideas en el celular, en papelitos, en WhatsApp con uno mismo... y después:
-- No sabemos en qué quedó cada una.
-- Arrancamos 8 cosas a la vez y no terminamos ninguna.
-- Anotamos la misma idea dos veces con otro nombre.
-- Nos olvidamos de retomarlas.
+Me pasa (y a varios compañeros también): anoto ideas en el celular, en papelitos, en WhatsApp conmigo mismo... y después:
+- No sé en qué quedó cada una.
+- Arranco 8 cosas a la vez y no termino ninguna.
+- Anoto la misma idea dos veces con otro nombre.
+- Me olvido de retomarlas.
 
 ## Lo que quiero que haga (pedido inicial, en limpio)
 1. Cada persona tiene su cuenta y ve **solo sus ideas**.

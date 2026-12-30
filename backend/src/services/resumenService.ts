@@ -1,4 +1,5 @@
 import type { Deps } from '../app.js';
+import { ideaRepository } from '../repositories/ideaRepository.js';
 import { recordatorioRepository } from '../repositories/recordatorioRepository.js';
 import { recordatorioAJson } from './recordatorioService.js';
 import { ESTADOS } from './validaciones.js';
@@ -10,9 +11,9 @@ export function resumenService(deps: Deps) {
     // HU-10 · RN-22
     async obtener(usuarioId: number) {
       const ahora = deps.reloj.ahora();
-      const r = await deps.pool.query('SELECT estado, count(*)::int AS n FROM ideas WHERE usuario_id = $1 GROUP BY estado', [usuarioId]);
+      const filas = await ideaRepository.contarPorEstado(deps.pool, usuarioId);
       const porEstado = Object.fromEntries(ESTADOS.map((e) => [e, 0])) as Record<string, number>;
-      for (const fila of r.rows) porEstado[fila.estado] = fila.n;
+      for (const fila of filas) porEstado[fila.estado] = fila.n;
 
       const proximos = await recordatorioRepository.proximos(deps.pool, usuarioId, ahora, CANTIDAD_PROXIMOS);
       return {

@@ -99,6 +99,12 @@ export const ideaRepository = {
     return r.rows[0] as IdeaFila;
   },
 
+  /** RN-22: cantidad de ideas del usuario por estado. */
+  async contarPorEstado(db: Db, usuarioId: number) {
+    const r = await db.query('SELECT estado, count(*)::int AS n FROM ideas WHERE usuario_id = $1 GROUP BY estado', [usuarioId]);
+    return r.rows as { estado: string; n: number }[];
+  },
+
   /** ¿Hay otra idea activa (no descartada) con ese título normalizado? (RN-09) */
   async existeTituloActivo(db: Db, usuarioId: number, tituloNormalizado: string, excepto?: number) {
     const r = await db.query(

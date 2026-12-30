@@ -3,7 +3,7 @@
 ## Resumen
 | | |
 |---|---|
-| Tests automáticos del backend | **117, todos pasan** (13 archivos, uno por tarea) |
+| Tests automáticos del backend | **117, todos pasan** (13 archivos; los de T-12, CORS, están en `t01`) |
 | Reglas cubiertas | **22 de 22** (RN-01 a RN-22), cada test dice en el nombre qué regla prueba |
 | Herramientas | Vitest + Supertest, contra una base PostgreSQL de prueba |
 | Prueba de punta a punta del front | Hecha con el front y el back corriendo juntos (ver sección 4) |
@@ -25,12 +25,12 @@
 | RN-05 | 3 | RN-13 | 6 | RN-21 | 3 |
 | RN-06 | 1 | RN-14 | 4 | RN-22 | 3 |
 | RN-07 | 4 | RN-15 | 4 | | |
-| RN-08 | 3 | RN-16 | 13 | | |
+| RN-08 | 3 | RN-16 | 8 | | |
 
-(Algunos tests prueban dos reglas a la vez, por eso la suma da más que 117.)
+(Algunos tests prueban dos reglas a la vez y 18 no llevan RN porque son de infraestructura o de historias: salud, CORS, migraciones, reloj, filtro de HU-04 y configuración de publicación.)
 
 ## 3. Casos que más importan
-- **Concurrencia del límite de 3 (RN-12):** dos tests. Uno manda dos pedidos al mismo tiempo. El otro simula un pedido "a mitad de camino" que tiene al usuario bloqueado, larga el segundo pedido y verifica que **espera** y después recibe 409. Lo comprobamos sacando el bloqueo del código: ese test falla. O sea que el test de verdad controla la regla.
+- **Concurrencia del límite de 3 (RN-12):** dos tests. Uno manda dos pedidos al mismo tiempo. El otro simula un pedido "a mitad de camino" que tiene al usuario bloqueado, larga el segundo pedido y verifica que **espera** y después recibe 409. Lo comprobé sacando el bloqueo del código: ese test falla. O sea que el test de verdad controla la regla.
 - **Hora de Argentina vs UTC (RN-16, RN-17):** un recordatorio a las 23:00 de Argentina se rechaza aunque en UTC sean las 02:00 del día siguiente; las 22:00 justas valen y las 22:01 no.
 - **Bordes de tiempo:** reactivar a los 7 días justos vale y a los 7 días y 1 minuto no (RN-14); token a las 23 h 59 min sirve y a las 24 h 1 min no (RN-03); recordatorios a 15 minutos y a 30 minutos justos valen (RN-17, RN-19).
 - **Respaldo en la base:** la base misma rechaza emails e ideas activas repetidas y valores que no existen (T-02), por si alguna vez falla el control del service.

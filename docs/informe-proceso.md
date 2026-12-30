@@ -4,7 +4,7 @@ Acá explico cómo se trabajó el proyecto: en qué orden, qué se priorizó y c
 
 ## 1. El camino
 1. **Idea** (`idea.md`): el problema real de anotar ideas en mil lados y no terminar ninguna.
-2. **Preguntas** (`preguntas-abiertas.md`): 13 dudas, casos borde primero (¿qué pasa si dos pedidos pasan ideas a desarrollo a la vez?, ¿con qué hora se miden los recordatorios?). Lo que no sabíamos lo anotamos en vez de suponerlo.
+2. **Preguntas** (`preguntas-abiertas.md`): 13 dudas, casos borde primero (¿qué pasa si dos pedidos pasan ideas a desarrollo a la vez?, ¿con qué hora se miden los recordatorios?). Lo que no sabía lo anoté en vez de suponerlo.
 3. **Decisiones y glosario**: cada respuesta como D-xx; cada palabra con un solo significado.
 4. **Spec** (`spec.md`, tag `spec-v1`): 22 reglas numeradas y 10 historias con Dado/Cuando/Entonces, cero pendientes.
 5. **Plan** (`plan.md`, tag `plan-v1`): capas, base de datos y, sobre todo, **dónde vive cada regla**.

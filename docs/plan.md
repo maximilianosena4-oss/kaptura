@@ -1,6 +1,6 @@
 # Plan técnico — Kaptura
 
-Versión 1 (tag `plan-v1`). Sale de `docs/spec.md` (spec-v1). No agrega funcionalidades: dice **cómo** y **dónde** se construye cada regla.
+Versión 1 (tag `plan-v1`). Sale de `docs/spec.md` (v1.1, que se cerró junto con este plan). No agrega funcionalidades: dice **cómo** y **dónde** se construye cada regla.
 
 ## 1. Arquitectura
 ```
@@ -41,7 +41,7 @@ Backend en capas (igual que en las clases):
 | categoria | text CHECK | trabajo, estudio, proyecto, personal, otra |
 | prioridad | text CHECK | alta, media, baja |
 | estado | text CHECK | nueva, analisis, desarrollo, terminada, descartada |
-| proximo_paso | text NULL | solo en desarrollo (RN-13) |
+| proximo_paso | text NULL | en desarrollo; una terminada lo conserva (RN-13, D-18) |
 | creada_en, actualizada_en | timestamptz | |
 | descartada_en, terminada_en | timestamptz NULL | RN-14, RN-15 |
 
@@ -83,7 +83,7 @@ Todas bajo `/api`. JSON. Las que dicen "token" necesitan `Authorization: Bearer 
 - 401: sin token, token inválido o vencido; login incorrecto.
 - 404: no existe o es de otro usuario.
 - 409: choca con datos existentes (email repetido, idea repetida, límite de 3, límite de 2 recordatorios, recordatorios a menos de 30 min).
-- 422: el estado de la idea no lo permite (cambio no permitido, editar terminada/descartada, reactivar archivada, recordatorio en idea cerrada).
+- 422: el estado no lo permite (cambio no permitido, editar terminada/descartada, reactivar archivada, recordatorio en idea cerrada, borrar un recordatorio cancelado).
 
 Formato de error: `{ "error": "mensaje para mostrar", "codigo": "CODIGO" }`.
 
@@ -108,7 +108,7 @@ Formato de error: `{ "error": "mensaje para mostrar", "codigo": "CODIGO" }`.
 | RN-18, RN-19 | `services/recordatorioService.ts` dentro de una transacción con bloqueo del usuario | — |
 | RN-20 | `services/recordatorioService.ts` | — |
 | RN-21 | `services/recordatorioService.ts` (borrar) y cálculo de "vencido" con el reloj | — |
-| RN-22 | `services/resumenService.ts` | — |
+| RN-22 | `services/resumenService.ts` (consultas en `ideaRepository` y `recordatorioRepository`) | — |
 
 ## 6. Decisiones técnicas importantes
 1. **La hora.** La base guarda UTC; las reglas se miden en hora de Argentina. La conversión se hace con `Intl.DateTimeFormat` y la zona `America/Argentina/Buenos_Aires`, nunca "restando 3". Nadie llama a `new Date()` para saber la hora: se usa `clock.now()`.
@@ -125,7 +125,7 @@ Formato de error: `{ "error": "mensaje para mostrar", "codigo": "CODIGO" }`.
 3. Concurrencia del límite de 3 en desarrollo.
 
 ## 8. Preguntas que tuvo el arquitecto (ya respondidas por el analista)
-- ¿El próximo paso se conserva si la idea vuelve a análisis? → No, se borra (agregado a RN-13).
-- ¿La hora límite 22:00 se incluye? → Sí (agregado a RN-17).
-- ¿Un recordatorio vencido cuenta para el límite de 2 y para los 30 minutos? → No: solo cuentan los pendientes que todavía no vencieron.
+- ¿El próximo paso se conserva si la idea vuelve a análisis? → No, se borra (ya estaba en RN-13).
+- ¿La hora límite 22:00 se incluye? → Sí (ya estaba en RN-17).
+- ¿Un recordatorio vencido cuenta para el límite de 2 y para los 30 minutos? → No: solo cuentan los pendientes que todavía no vencieron (agregado al spec como v1.1).
 - ¿El resumen cuenta las descartadas? → Sí, aparece la cantidad de cada estado.

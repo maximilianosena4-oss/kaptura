@@ -46,7 +46,7 @@ export function validarDescripcion(valor: unknown) {
 // RN-07
 export function validarOpcion<T extends string>(valor: unknown, opciones: readonly T[], campo: string): T {
   if (typeof valor !== 'string' || !opciones.includes(valor as T)) {
-    throw datosInvalidos(`${campo} no es válida. Opciones: ${opciones.join(', ')}.`);
+    throw datosInvalidos(`Valor inválido para ${campo.toLowerCase()}. Opciones: ${opciones.join(', ')}.`);
   }
   return valor as T;
 }
