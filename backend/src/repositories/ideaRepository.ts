@@ -1,5 +1,8 @@
 import type { Db } from '../db/pool.js';
 
+export const DIAS_PARA_REACTIVAR = 7; // RN-14
+export const DIA_MS = 24 * 60 * 60 * 1000;
+
 export interface IdeaFila {
   id: number;
   usuario_id: number;
@@ -30,6 +33,8 @@ export function aJson(f: IdeaFila) {
     actualizadaEn: f.actualizada_en,
     descartadaEn: f.descartada_en,
     terminadaEn: f.terminada_en,
+    // RN-14: hasta cuándo se puede reactivar una descartada (7 días desde el descarte)
+    reactivableHasta: f.estado === 'descartada' && f.descartada_en ? new Date(f.descartada_en.getTime() + DIAS_PARA_REACTIVAR * DIA_MS) : null,
   };
 }
 
@@ -75,11 +80,17 @@ export const ideaRepository = {
     return r.rows[0].n as number;
   },
 
-  async cambiarEstado(db: Db, usuarioId: number, id: number, d: { estado: string; proximoPaso: string | null }, ahora: Date) {
+  async cambiarEstado(
+    db: Db,
+    usuarioId: number,
+    id: number,
+    d: { estado: string; proximoPaso: string | null; descartadaEn: Date | null; terminadaEn: Date | null },
+    ahora: Date,
+  ) {
     const r = await db.query(
-      `UPDATE ideas SET estado = $3, proximo_paso = $4, actualizada_en = $5
+      `UPDATE ideas SET estado = $3, proximo_paso = $4, descartada_en = $5, terminada_en = $6, actualizada_en = $7
        WHERE id = $1 AND usuario_id = $2 RETURNING *`,
-      [id, usuarioId, d.estado, d.proximoPaso, ahora],
+      [id, usuarioId, d.estado, d.proximoPaso, d.descartadaEn, d.terminadaEn, ahora],
     );
     return r.rows[0] as IdeaFila;
   },

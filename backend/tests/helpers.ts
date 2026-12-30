@@ -62,3 +62,9 @@ export async function ideaEnDesarrollo(app: Express, token: string, titulo: stri
   const res = await cambiarEstado(app, token, idea.id, 'desarrollo', 'Primer paso');
   return res.body;
 }
+
+/** Vuelve a iniciar sesión (el token dura 24 h: después de adelantar días hace falta uno nuevo). */
+export async function nuevoToken(app: Express, email = 'maxi@mail.com') {
+  const res = await request(app).post('/api/sesion').send({ email, password: 'clave1234' });
+  return res.body.token as string;
+}

@@ -1,6 +1,7 @@
 import type { Deps } from '../app.js';
 import { conflicto, noEncontrado, noPermitido } from '../errores.js';
-import { aJson, ideaRepository } from '../repositories/ideaRepository.js';
+import { aJson, DIA_MS, DIAS_PARA_REACTIVAR, ideaRepository } from '../repositories/ideaRepository.js';
+import { recordatorioRepository } from '../repositories/recordatorioRepository.js';
 import { normalizarTexto } from '../utils/normalizar.js';
 import { enTransaccion } from '../db/pool.js';
 import { MAXIMO_EN_DESARROLLO, puedeCambiar } from './estados.js';
@@ -72,7 +73,7 @@ export function ideaService(deps: Deps) {
       }
     },
 
-    // HU-06 · RN-11, RN-12, RN-13
+    // HU-06, HU-07 · RN-09, RN-11 a RN-15
     async cambiarEstado(usuarioId: number, id: number, body: any) {
       const hacia = validarOpcion(body?.estado, ESTADOS, 'El estado');
       return enTransaccion(deps.pool, async (tx) => {
@@ -96,8 +97,32 @@ export function ideaService(deps: Deps) {
         }
         if (hacia === 'analisis') proximoPaso = null; // RN-13
 
-        const fila = await ideaRepository.cambiarEstado(tx, usuarioId, id, { estado: hacia, proximoPaso }, deps.reloj.ahora());
-        return aJson(fila);
+        const ahora = deps.reloj.ahora();
+        let descartadaEn = idea.descartada_en;
+        let terminadaEn = idea.terminada_en;
+
+        if (desde === 'descartada' && hacia === 'nueva') {
+          // RN-14: reactivar solo hasta 7 días después del descarte, y sin repetir título (RN-09)
+          const limite = idea.descartada_en!.getTime() + DIAS_PARA_REACTIVAR * DIA_MS;
+          if (ahora.getTime() > limite) {
+            throw noPermitido('IDEA_ARCHIVADA', `La idea se descartó hace más de ${DIAS_PARA_REACTIVAR} días y quedó archivada.`);
+          }
+          if (await ideaRepository.existeTituloActivo(tx, usuarioId, idea.titulo_normalizado, id)) throw ideaRepetida();
+          descartadaEn = null;
+        }
+        if (hacia === 'descartada' || hacia === 'terminada') {
+          // RN-15: se guarda la fecha y se cancelan los recordatorios pendientes
+          if (hacia === 'descartada') descartadaEn = ahora;
+          else terminadaEn = ahora;
+          await recordatorioRepository.cancelarPendientesDeIdea(tx, id);
+        }
+
+        try {
+          const fila = await ideaRepository.cambiarEstado(tx, usuarioId, id, { estado: hacia, proximoPaso, descartadaEn, terminadaEn }, ahora);
+          return aJson(fila);
+        } catch (e) {
+          traducirRepetida(e);
+        }
       });
     },
 
