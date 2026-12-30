@@ -15,3 +15,19 @@ describe('T-01 proyecto base', () => {
     expect(res.body.error).toBeTruthy();
   });
 });
+
+describe('T-12 CORS (lo necesita el front)', () => {
+  it('acepta pedidos del origen del front', async () => {
+    const res = await request(createApp({ origenesPermitidos: ['https://kaptura.netlify.app'] }))
+      .get('/api/salud')
+      .set('Origin', 'https://kaptura.netlify.app');
+    expect(res.headers['access-control-allow-origin']).toBe('https://kaptura.netlify.app');
+  });
+
+  it('no invita a otros orígenes', async () => {
+    const res = await request(createApp({ origenesPermitidos: ['https://kaptura.netlify.app'] }))
+      .get('/api/salud')
+      .set('Origin', 'https://otra-pagina.com');
+    expect(res.headers['access-control-allow-origin']).toBeUndefined();
+  });
+});

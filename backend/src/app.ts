@@ -1,4 +1,5 @@
 import express from 'express';
+import cors from 'cors';
 import type { NextFunction, Request, Response } from 'express';
 import type pg from 'pg';
 import { relojReal, type Reloj } from './clock/reloj.js';
@@ -10,6 +11,7 @@ export interface Deps {
   reloj: Reloj;
   jwtSecret: string;
   rondasHash: number;
+  origenesPermitidos: string[];
 }
 
 export function createApp(opciones: Partial<Deps> = {}) {
@@ -18,9 +20,12 @@ export function createApp(opciones: Partial<Deps> = {}) {
     reloj: opciones.reloj ?? relojReal,
     jwtSecret: opciones.jwtSecret ?? '',
     rondasHash: opciones.rondasHash ?? 10,
+    origenesPermitidos: opciones.origenesPermitidos ?? ['http://localhost:5173'],
   };
 
   const app = express();
+  // CORS: el navegador solo deja que el front publicado (FRONTEND_URL) y el local le hablen al backend.
+  app.use(cors({ origin: deps.origenesPermitidos }));
   app.use(express.json());
 
   app.get('/api/salud', (_req, res) => {

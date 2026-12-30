@@ -9,7 +9,8 @@ if (!DATABASE_URL || !JWT_SECRET) {
 }
 
 const port = Number(process.env.PORT ?? 3000);
-const app = createApp({ pool: crearPool(DATABASE_URL), jwtSecret: JWT_SECRET });
+const origenesPermitidos = ['http://localhost:5173', ...(process.env.FRONTEND_URL ? [process.env.FRONTEND_URL.replace(/\/$/, '')] : [])];
+const app = createApp({ pool: crearPool(DATABASE_URL), jwtSecret: JWT_SECRET, origenesPermitidos });
 
 app.listen(port, () => {
   console.log(`Kaptura backend en http://localhost:${port}`);
