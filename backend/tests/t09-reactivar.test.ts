@@ -70,6 +70,22 @@ describe('T-09 descartar, terminar y reactivar (HU-07)', () => {
     expect((await cambiarEstado(app, token, idea.id, 'nueva')).status).toBe(409);
   });
 
+  it('RN-13 al descartar se borra el próximo paso, y al reactivar la idea vuelve sin él', async () => {
+    const { app, token } = await preparar();
+    const idea = await ideaEnDesarrollo(app, token, 'Curso de inglés');
+    const descartada = await cambiarEstado(app, token, idea.id, 'descartada');
+    expect(descartada.body.proximoPaso).toBeNull();
+    const reactivada = await cambiarEstado(app, token, idea.id, 'nueva');
+    expect(reactivada.body).toMatchObject({ estado: 'nueva', proximoPaso: null });
+  });
+
+  it('RN-13 una idea terminada conserva su próximo paso como registro', async () => {
+    const { app, token } = await preparar();
+    const idea = await ideaEnDesarrollo(app, token, 'Curso de inglés');
+    const terminada = await cambiarEstado(app, token, idea.id, 'terminada');
+    expect(terminada.body.proximoPaso).toBe('Primer paso');
+  });
+
   it('RN-15 al descartar se cancelan los recordatorios pendientes de la idea', async () => {
     const { app, token, idea } = await preparar();
     await recordatorioDirecto(idea.id, '2027-01-14T15:00:00Z');

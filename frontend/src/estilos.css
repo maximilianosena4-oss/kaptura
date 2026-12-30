@@ -17,3 +17,29 @@ button.peligro { background:#fff0f0; color:var(--error); }
 button.link { background:none; color:var(--acento); padding:0; text-decoration:underline; }
 .error { color:var(--error); font-size:14px; }
 .ok { color:var(--ok); font-size:14px; }
+.logo { font-weight:700; font-size:20px; text-decoration:none; color:var(--texto); }
+.resumen { display:grid; grid-template-columns:repeat(auto-fit, minmax(110px, 1fr)); gap:8px; margin-bottom:16px; }
+.tarjeta { background:#fff; color:var(--texto); border:1px solid var(--borde); display:flex; flex-direction:column; align-items:flex-start; padding:10px 12px; }
+.tarjeta b { font-size:22px; }
+.tarjeta span { font-size:13px; color:var(--suave); }
+.tarjeta.activa { border-color:var(--acento); box-shadow:0 0 0 2px #dbe4ff; }
+.panel { background:#fff; border:1px solid var(--borde); border-radius:12px; padding:14px 18px; margin-bottom:14px; }
+.panel h3 { margin:0 0 8px; }
+.fila-titulo { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.boton { background:var(--acento); color:#fff; padding:9px 14px; border-radius:8px; text-decoration:none; }
+.lista { list-style:none; padding:0; }
+.item { display:flex; justify-content:space-between; gap:12px; align-items:center; background:#fff; border:1px solid var(--borde); border-radius:10px; padding:12px 14px; margin-bottom:8px; text-decoration:none; color:var(--texto); }
+.item:hover { border-color:var(--acento); }
+.etiquetas { display:flex; gap:6px; flex-wrap:wrap; }
+.etiqueta { font-size:12px; padding:2px 9px; border-radius:20px; background:#eee; white-space:nowrap; }
+.e-nueva { background:#e7f5ff; } .e-analisis { background:#fff3bf; } .e-desarrollo { background:#d3f9d8; } .e-terminada { background:#2b8a3e; color:#fff; } .e-descartada { background:#f1f3f5; color:#868e96; }
+.p-alta { background:#ffe3e3; } .p-media { background:#f1f3f5; } .p-baja { background:#f8f9fa; color:#868e96; }
+.r-pendiente { background:#e7f5ff; } .r-vencido { background:#fff3bf; } .r-cancelado { background:#f1f3f5; color:#868e96; }
+.simple { padding-left:18px; margin:6px 0; }
+.simple li { margin:4px 0; }
+.rec-cancelado .fecha { text-decoration:line-through; color:var(--suave); }
+.acciones { display:flex; gap:8px; flex-wrap:wrap; }
+.paso, .en-linea { margin-top:10px; }
+.dos { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.caja-aviso { background:#fff; border:1px solid var(--borde); border-radius:8px; padding:8px 12px; }
+@media (max-width:600px) { .dos { grid-template-columns:1fr; } .item { flex-direction:column; align-items:flex-start; } }

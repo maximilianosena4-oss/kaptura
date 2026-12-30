@@ -18,7 +18,7 @@ Salen de `docs/spec.md` y `docs/plan.md`. Están **ordenadas por dependencias**,
 | T-10 | Recordatorios | @back | `POST /api/ideas/:id/recordatorios` con ventana horaria en hora de Argentina, límite de 2, separación de 30 min, cancelación al cerrar la idea. | RN-15 a RN-20 / HU-08 | T-09, T-03 | tests de recordatorios en verde | ✅ hecha |
 | T-11 | Borrar recordatorio y resumen | @back | `DELETE /api/recordatorios/:id`, "vencido" calculado con el reloj, `GET /api/resumen`. | RN-21, RN-22 / HU-09, HU-10 | T-10 | tests de resumen en verde | ✅ hecha |
 | T-12 | Frontend: base, registro y login | @front @back | Vite + React, cliente de la API con token, pantallas de registro e ingreso, salir. CORS en el back (se adelantó de T-14: sin CORS el front local no puede hablar con el back). | HU-01, HU-02 | T-05 | se puede registrar, entrar y salir; `npm run build` sin errores | ✅ hecha |
-| T-13 | Frontend: ideas, estados, recordatorios y resumen | @front | Lista con filtro y resumen, nueva idea, detalle (editar, cambiar estado, recordatorios). Muestra los mensajes del backend. | HU-03 a HU-10 | T-11, T-12 | todas las pantallas funcionan contra el back; build sin errores | ⬜ pendiente |
+| T-13 | Frontend: ideas, estados, recordatorios y resumen | @front | Lista con filtro y resumen, nueva idea, detalle (editar, cambiar estado, recordatorios). Muestra los mensajes del backend. | HU-03 a HU-10 | T-11, T-12 | todas las pantallas funcionan contra el back; build sin errores | ✅ hecha |
 | T-14 | Publicación | @back @front | `FRONTEND_URL` para CORS en producción, `render.yaml`, `netlify.toml`, `.env.example`, README con pasos. | — | T-13 | front y back configurados para Netlify/Render/Neon | ⬜ pendiente |
 
 ## Por qué este orden

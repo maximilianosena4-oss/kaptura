@@ -21,3 +21,4 @@ Una línea por decisión: pregunta → respuesta. Si algo cambia, se cambia acá
 | D-15 | ¿Se mandan avisos por mail? | No. Los recordatorios se ven en la app (próximos y vencidos). |
 | D-16 | ¿Valores por defecto al crear? | Estado "nueva" siempre; prioridad "media" si no se elige; categoría "otra" si no se elige. |
 | D-17 | ¿Largo de los textos? | Título de 3 a 80 caracteres; descripción hasta 500; próximo paso de 3 a 140. |
+| D-18 | ¿Qué pasa con el próximo paso al descartar? (salió probando la app) | Se borra, igual que al volver a análisis. Una terminada lo conserva como registro. |

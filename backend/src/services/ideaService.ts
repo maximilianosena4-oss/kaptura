@@ -96,7 +96,7 @@ export function ideaService(deps: Deps) {
             throw conflicto('LIMITE_DESARROLLO', `Ya tenés ${MAXIMO_EN_DESARROLLO} ideas en desarrollo. Terminá o pausá alguna antes.`);
           }
         }
-        if (hacia === 'analisis') proximoPaso = null; // RN-13
+        if (hacia === 'analisis' || hacia === 'descartada') proximoPaso = null; // RN-13
 
         const ahora = deps.reloj.ahora();
         let descartadaEn = idea.descartada_en;

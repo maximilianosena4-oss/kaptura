@@ -1,4 +1,6 @@
 import type { Db } from '../db/pool.js';
+import { TRANSICIONES } from '../services/estados.js';
+import type { Estado } from '../services/validaciones.js';
 
 export const DIAS_PARA_REACTIVAR = 7; // RN-14
 export const DIA_MS = 24 * 60 * 60 * 1000;
@@ -33,6 +35,8 @@ export function aJson(f: IdeaFila) {
     actualizadaEn: f.actualizada_en,
     descartadaEn: f.descartada_en,
     terminadaEn: f.terminada_en,
+    // RN-11: a qué estados puede pasar (el front arma los botones con esto, no con reglas propias)
+    cambiosPermitidos: TRANSICIONES[f.estado as Estado] ?? [],
     // RN-14: hasta cuándo se puede reactivar una descartada (7 días desde el descarte)
     reactivableHasta: f.estado === 'descartada' && f.descartada_en ? new Date(f.descartada_en.getTime() + DIAS_PARA_REACTIVAR * DIA_MS) : null,
   };

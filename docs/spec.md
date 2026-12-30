@@ -1,6 +1,6 @@
 # Spec — Kaptura
 
-Versión 1.1 (la 1 tiene el tag `spec-v1`; la 1.1 suma aclaraciones que pidió el arquitecto al armar el plan, ver el final). Fuentes: `idea.md`, `decisiones.md` y `glosario.md`.
+Versión 1.2 (la 1 tiene el tag `spec-v1`; los cambios posteriores están al final). Fuentes: `idea.md`, `decisiones.md` y `glosario.md`.
 **Regla de oro:** si algo cambia, primero se cambia este documento y después el código.
 
 ## 1. Objetivo
@@ -44,7 +44,7 @@ Que una persona pueda anotar sus ideas en un solo lugar y llevarlas de a pasos h
 
   Cualquier otro cambio se rechaza.
 - **RN-12** Un usuario puede tener como máximo **3 ideas en `desarrollo`** al mismo tiempo. Si llegan pedidos simultáneos, nunca puede quedar una cuarta (D-04).
-- **RN-13** Para pasar a `desarrollo` hay que escribir un **próximo paso** de 3 a 140 caracteres. El próximo paso se borra si la idea vuelve a `analisis` (D-10).
+- **RN-13** Para pasar a `desarrollo` hay que escribir un **próximo paso** de 3 a 140 caracteres. El próximo paso se borra si la idea vuelve a `analisis` o pasa a `descartada` (solo lo tienen las ideas en desarrollo; una terminada lo conserva como registro) (D-10, D-18).
 - **RN-14** Una idea descartada se puede reactivar (vuelve a `nueva`) solo si pasaron **7 días o menos** desde que se descartó; después queda archivada. Al reactivar se vuelve a controlar RN-09 (D-09).
 - **RN-15** Al pasar a `descartada` o `terminada` se guarda la fecha del cambio, y los recordatorios pendientes de esa idea se cancelan (D-14).
 
@@ -120,3 +120,4 @@ Ninguno.
 
 ## 8. Cambios
 - **v1.1** (al armar el plan): los recordatorios vencidos no cuentan para RN-18 ni RN-19. Las otras dos preguntas del arquitecto (próximo paso al volver a análisis y las 22:00 incluidas) ya estaban respondidas en RN-13 y RN-17.
+- **v1.2** (en la prueba de punta a punta de T-13): una idea descartada y reactivada seguía mostrando su viejo próximo paso. Se aclara RN-13: al descartar también se borra (D-18).
