@@ -6,7 +6,7 @@ Salen de `docs/spec.md` y `docs/plan.md`. Están **ordenadas por dependencias**,
 
 | # | Título | Agente | Qué hacer | RN / HU | Depende de | Terminada cuando | Estado |
 |---|---|---|---|---|---|---|---|
-| T-01 | Proyecto base del backend | @back | Express 5 + TypeScript + Vitest + Supertest. `createApp` y `GET /api/salud`. | — | — | test de salud en verde | ⬜ pendiente |
+| T-01 | Proyecto base del backend | @back | Express 5 + TypeScript + Vitest + Supertest. `createApp` y `GET /api/salud`. | — | — | test de salud en verde | ✅ hecha |
 | T-02 | Base de datos y migraciones | @back | Migración con usuarios, ideas y recordatorios, CHECK e índice único parcial. Script `npm run migrate`. Ayudante de tests que vacía tablas. | RN-01, RN-07, RN-09 (respaldo) | T-01 | tests de restricciones en verde | ⬜ pendiente |
 | T-03 | Reloj y zona horaria | @back | Reloj real y reloj de test (fijar/avanzar). Funciones hora de Argentina ↔ UTC con `Intl`. | RN-16 | T-01 | tests del reloj en verde | ⬜ pendiente |
 | T-04 | Registro de usuario | @back | `POST /api/usuarios` con validaciones, email único y hash. | RN-01, RN-02 / HU-01 | T-02 | tests de registro en verde | ⬜ pendiente |
