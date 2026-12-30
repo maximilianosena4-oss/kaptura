@@ -1,6 +1,6 @@
 # Spec — Kaptura
 
-Versión 1 (tag `spec-v1`). Fuentes: `idea.md`, `decisiones.md` y `glosario.md`.
+Versión 1.1 (la 1 tiene el tag `spec-v1`; la 1.1 suma aclaraciones que pidió el arquitecto al armar el plan, ver el final). Fuentes: `idea.md`, `decisiones.md` y `glosario.md`.
 **Regla de oro:** si algo cambia, primero se cambia este documento y después el código.
 
 ## 1. Objetivo
@@ -51,8 +51,8 @@ Que una persona pueda anotar sus ideas en un solo lugar y llevarlas de a pasos h
 ### Recordatorios
 - **RN-16** La fecha y hora del recordatorio se escriben en **hora de Argentina** y se guardan en UTC. Todas las reglas de horario usan la hora de Argentina (D-13).
 - **RN-17** Un recordatorio tiene que ser al menos **15 minutos** en el futuro y como mucho a **90 días**, y su hora tiene que estar **entre las 08:00 y las 22:00** de Argentina (22:00 incluida) (D-13).
-- **RN-18** Una idea puede tener hasta **2 recordatorios pendientes** (D-12).
-- **RN-19** Dos recordatorios pendientes del mismo usuario tienen que estar separados por **al menos 30 minutos**, aunque sean de ideas distintas (D-11).
+- **RN-18** Una idea puede tener hasta **2 recordatorios pendientes** (D-12). Solo cuentan los pendientes que todavía no vencieron.
+- **RN-19** Dos recordatorios pendientes del mismo usuario tienen que estar separados por **al menos 30 minutos**, aunque sean de ideas distintas (D-11). Solo cuentan los pendientes que todavía no vencieron.
 - **RN-20** No se pueden agregar recordatorios a ideas `terminada` o `descartada`.
 - **RN-21** Un recordatorio pendiente se puede borrar. Uno cuya hora ya pasó se muestra como **vencido** (la app no manda avisos, D-15).
 
@@ -117,3 +117,6 @@ Que una persona pueda anotar sus ideas en un solo lugar y llevarlas de a pasos h
 
 ## 7. Pendientes
 Ninguno.
+
+## 8. Cambios
+- **v1.1** (al armar el plan): los recordatorios vencidos no cuentan para RN-18 ni RN-19. Las otras dos preguntas del arquitecto (próximo paso al volver a análisis y las 22:00 incluidas) ya estaban respondidas en RN-13 y RN-17.
