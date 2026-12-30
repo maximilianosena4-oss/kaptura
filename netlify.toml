@@ -1,0 +1,11 @@
+# Netlify: el front está en la carpeta frontend.
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+# Es una app de una sola página: cualquier ruta (/ideas/5) se sirve con index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

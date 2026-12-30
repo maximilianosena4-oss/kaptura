@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import { createApp } from './app.js';
 import { crearPool } from './db/pool.js';
+import { origenesPermitidos } from './config.js';
 
 const { DATABASE_URL, JWT_SECRET } = process.env;
 if (!DATABASE_URL || !JWT_SECRET) {
@@ -9,8 +10,11 @@ if (!DATABASE_URL || !JWT_SECRET) {
 }
 
 const port = Number(process.env.PORT ?? 3000);
-const origenesPermitidos = ['http://localhost:5173', ...(process.env.FRONTEND_URL ? [process.env.FRONTEND_URL.replace(/\/$/, '')] : [])];
-const app = createApp({ pool: crearPool(DATABASE_URL), jwtSecret: JWT_SECRET, origenesPermitidos });
+const app = createApp({
+  pool: crearPool(DATABASE_URL),
+  jwtSecret: JWT_SECRET,
+  origenesPermitidos: origenesPermitidos(process.env.FRONTEND_URL),
+});
 
 app.listen(port, () => {
   console.log(`Kaptura backend en http://localhost:${port}`);

@@ -1,0 +1,20 @@
+# Render lee este archivo (Blueprint) para crear el backend.
+services:
+  - type: web
+    name: kaptura-backend
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    # Antes de arrancar se aplican las migraciones (crea las tablas en Neon la primera vez).
+    startCommand: npm run migrate && npm start
+    healthCheckPath: /api/salud
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        sync: false # se pega a mano: la cadena de conexión de Neon
+      - key: FRONTEND_URL
+        sync: false # se pega a mano: la dirección de Netlify
+      - key: JWT_SECRET
+        generateValue: true # Render inventa una clave larga y secreta
