@@ -1,0 +1,67 @@
+import type { Db } from '../db/pool.js';
+
+export interface IdeaFila {
+  id: number;
+  usuario_id: number;
+  titulo: string;
+  titulo_normalizado: string;
+  descripcion: string;
+  categoria: string;
+  prioridad: string;
+  estado: string;
+  proximo_paso: string | null;
+  creada_en: Date;
+  actualizada_en: Date;
+  descartada_en: Date | null;
+  terminada_en: Date | null;
+}
+
+/** Cómo sale una idea en la API. */
+export function aJson(f: IdeaFila) {
+  return {
+    id: f.id,
+    titulo: f.titulo,
+    descripcion: f.descripcion,
+    categoria: f.categoria,
+    prioridad: f.prioridad,
+    estado: f.estado,
+    proximoPaso: f.proximo_paso,
+    creadaEn: f.creada_en,
+    actualizadaEn: f.actualizada_en,
+    descartadaEn: f.descartada_en,
+    terminadaEn: f.terminada_en,
+  };
+}
+
+// Todas las consultas filtran por usuario_id (RN-04).
+export const ideaRepository = {
+  async crear(db: Db, usuarioId: number, d: { titulo: string; tituloNormalizado: string; descripcion: string; categoria: string; prioridad: string }, ahora: Date) {
+    const r = await db.query(
+      `INSERT INTO ideas (usuario_id, titulo, titulo_normalizado, descripcion, categoria, prioridad, creada_en, actualizada_en)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $7) RETURNING *`,
+      [usuarioId, d.titulo, d.tituloNormalizado, d.descripcion, d.categoria, d.prioridad, ahora],
+    );
+    return r.rows[0] as IdeaFila;
+  },
+
+  async listar(db: Db, usuarioId: number, estado?: string) {
+    const r = estado
+      ? await db.query('SELECT * FROM ideas WHERE usuario_id = $1 AND estado = $2 ORDER BY creada_en DESC, id DESC', [usuarioId, estado])
+      : await db.query('SELECT * FROM ideas WHERE usuario_id = $1 ORDER BY creada_en DESC, id DESC', [usuarioId]);
+    return r.rows as IdeaFila[];
+  },
+
+  async buscar(db: Db, usuarioId: number, id: number): Promise<IdeaFila | undefined> {
+    const r = await db.query('SELECT * FROM ideas WHERE id = $1 AND usuario_id = $2', [id, usuarioId]);
+    return r.rows[0];
+  },
+
+  /** ¿Hay otra idea activa (no descartada) con ese título normalizado? (RN-09) */
+  async existeTituloActivo(db: Db, usuarioId: number, tituloNormalizado: string, excepto?: number) {
+    const r = await db.query(
+      `SELECT 1 FROM ideas WHERE usuario_id = $1 AND titulo_normalizado = $2 AND estado <> 'descartada' AND id <> $3`,
+      [usuarioId, tituloNormalizado, excepto ?? 0],
+    );
+    return (r.rowCount ?? 0) > 0;
+  },
+};

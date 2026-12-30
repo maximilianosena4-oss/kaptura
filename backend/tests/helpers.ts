@@ -34,3 +34,18 @@ export function appDeTest() {
   const app = createApp({ pool, reloj, jwtSecret: 'secreto-solo-para-tests', rondasHash: 4 });
   return { app, reloj };
 }
+
+import request from 'supertest';
+import type { Express } from 'express';
+
+/** Registra un usuario, inicia sesión y devuelve el token listo para usar. */
+export async function usuarioConToken(app: Express, email = 'maxi@mail.com') {
+  await request(app).post('/api/usuarios').send({ nombre: 'Maxi', email, password: 'clave1234' });
+  const res = await request(app).post('/api/sesion').send({ email, password: 'clave1234' });
+  return res.body.token as string;
+}
+
+/** Crea una idea y devuelve la respuesta. */
+export function crearIdea(app: Express, token: string, datos: Record<string, unknown>) {
+  return request(app).post('/api/ideas').set('Authorization', `Bearer ${token}`).send(datos);
+}

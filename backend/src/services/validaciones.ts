@@ -21,3 +21,42 @@ export function validarRegistro(body: any) {
   if (password.length < 8) throw datosInvalidos('La contraseña tiene que tener al menos 8 caracteres.');
   return { nombre, email, password };
 }
+
+export const CATEGORIAS = ['trabajo', 'estudio', 'proyecto', 'personal', 'otra'] as const;
+export const PRIORIDADES = ['alta', 'media', 'baja'] as const;
+export const ESTADOS = ['nueva', 'analisis', 'desarrollo', 'terminada', 'descartada'] as const;
+export type Estado = (typeof ESTADOS)[number];
+
+// RN-05
+export function validarTitulo(valor: unknown) {
+  const titulo = textoObligatorio(valor, 'el título');
+  largoEntre(titulo, 3, 80, 'El título');
+  return titulo;
+}
+
+// RN-06
+export function validarDescripcion(valor: unknown) {
+  if (valor === undefined || valor === null) return '';
+  if (typeof valor !== 'string') throw datosInvalidos('La descripción no es válida.');
+  const descripcion = valor.trim();
+  if (descripcion.length > 500) throw datosInvalidos('La descripción puede tener hasta 500 caracteres.');
+  return descripcion;
+}
+
+// RN-07
+export function validarOpcion<T extends string>(valor: unknown, opciones: readonly T[], campo: string): T {
+  if (typeof valor !== 'string' || !opciones.includes(valor as T)) {
+    throw datosInvalidos(`${campo} no es válida. Opciones: ${opciones.join(', ')}.`);
+  }
+  return valor as T;
+}
+
+/** RN-05 a RN-08: datos para crear una idea (el estado no se elige). */
+export function validarIdeaNueva(body: any) {
+  return {
+    titulo: validarTitulo(body?.titulo),
+    descripcion: validarDescripcion(body?.descripcion),
+    categoria: body?.categoria === undefined ? 'otra' : validarOpcion(body.categoria, CATEGORIAS, 'La categoría'),
+    prioridad: body?.prioridad === undefined ? 'media' : validarOpcion(body.prioridad, PRIORIDADES, 'La prioridad'),
+  };
+}
