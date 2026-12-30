@@ -11,8 +11,8 @@ App para **capturar ideas** y llevarlas de "anotada" a "terminada" con reglas cl
 Proyecto final de Generación T (Stage 2), trabajado con **desarrollo guiado por spec**: primero la idea y las reglas, después el plan, las tareas con sus tests y recién ahí el código.
 
 ## Links
-- App publicada: _(completar con la dirección de Netlify)_
-- Backend: _(completar con la dirección de Render)_ — chequeo: `/api/salud`
+- App publicada: https://kaptura-maxi.netlify.app
+- Backend: https://kaptura-backend.onrender.com — chequeo: https://kaptura-backend.onrender.com/api/salud (plan gratis: si estuvo un rato sin uso, el primer pedido puede tardar cerca de un minuto)
 
 ## Documentación del proceso
 | Archivo | Qué tiene |
