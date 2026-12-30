@@ -22,3 +22,15 @@ export async function prepararBase() {
 export async function limpiarBase() {
   await pool.query('TRUNCATE recordatorios, ideas, usuarios RESTART IDENTITY CASCADE');
 }
+
+import { createApp } from '../src/app.js';
+import { RelojDeTest } from '../src/clock/reloj.js';
+
+/** Miércoles 13/01/2027 10:00 en Argentina (13:00 UTC): la "hora cero" de los tests. */
+export const INICIO = new Date('2027-01-13T13:00:00Z');
+
+export function appDeTest() {
+  const reloj = new RelojDeTest(INICIO);
+  const app = createApp({ pool, reloj, jwtSecret: 'secreto-solo-para-tests', rondasHash: 4 });
+  return { app, reloj };
+}

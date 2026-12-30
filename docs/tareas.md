@@ -9,7 +9,7 @@ Salen de `docs/spec.md` y `docs/plan.md`. Están **ordenadas por dependencias**,
 | T-01 | Proyecto base del backend | @back | Express 5 + TypeScript + Vitest + Supertest. `createApp` y `GET /api/salud`. | — | — | test de salud en verde | ✅ hecha |
 | T-02 | Base de datos y migraciones | @back | Migración con usuarios, ideas y recordatorios, CHECK e índice único parcial. Script `npm run migrate`. Ayudante de tests que vacía tablas. | RN-01, RN-07, RN-09 (respaldo) | T-01 | tests de restricciones en verde | ✅ hecha |
 | T-03 | Reloj y zona horaria | @back | Reloj real y reloj de test (fijar/avanzar). Funciones hora de Argentina ↔ UTC con `Intl`. | RN-16 | T-01 | tests del reloj en verde | ✅ hecha |
-| T-04 | Registro de usuario | @back | `POST /api/usuarios` con validaciones, email único y hash. | RN-01, RN-02 / HU-01 | T-02 | tests de registro en verde | ⬜ pendiente |
+| T-04 | Registro de usuario | @back | `POST /api/usuarios` con validaciones, email único y hash. | RN-01, RN-02 / HU-01 | T-02 | tests de registro en verde | ✅ hecha |
 | T-05 | Login, token y middleware | @back | `POST /api/sesion` devuelve token de 24 h (con el reloj). Middleware que exige token. | RN-03, RN-04 / HU-02 | T-03, T-04 | tests de sesión en verde | ⬜ pendiente |
 | T-06 | Crear y listar ideas | @back | `POST /api/ideas`, `GET /api/ideas`, `GET /api/ideas/:id`. Valores por defecto, validaciones y títulos sin repetir. | RN-04 a RN-09 / HU-03, HU-04 | T-05 | tests de ideas en verde | ⬜ pendiente |
 | T-07 | Editar ideas | @back | `PATCH /api/ideas/:id`, solo en estados editables, controlando repetidas. | RN-05 a RN-07, RN-09, RN-10 / HU-05 | T-06 | tests de edición en verde | ⬜ pendiente |
