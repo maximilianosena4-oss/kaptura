@@ -68,5 +68,13 @@ export function recordatorioService(deps: Deps) {
         return recordatorioAJson(fila, ahora);
       });
     },
+
+    // HU-09 · RN-21
+    async borrar(usuarioId: number, id: number) {
+      const rec = await recordatorioRepository.buscar(deps.pool, usuarioId, id);
+      if (!rec) throw noEncontrado('El recordatorio no existe.');
+      if (rec.estado !== 'pendiente') throw noPermitido('RECORDATORIO_CANCELADO', 'Ese recordatorio ya está cancelado.');
+      await recordatorioRepository.borrar(deps.pool, usuarioId, id);
+    },
   };
 }

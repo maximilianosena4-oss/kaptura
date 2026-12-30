@@ -2,6 +2,7 @@ import type { Deps } from '../app.js';
 import { conflicto, noEncontrado, noPermitido } from '../errores.js';
 import { aJson, DIA_MS, DIAS_PARA_REACTIVAR, ideaRepository } from '../repositories/ideaRepository.js';
 import { recordatorioRepository } from '../repositories/recordatorioRepository.js';
+import { recordatorioAJson } from './recordatorioService.js';
 import { normalizarTexto } from '../utils/normalizar.js';
 import { enTransaccion } from '../db/pool.js';
 import { MAXIMO_EN_DESARROLLO, puedeCambiar } from './estados.js';
@@ -127,7 +128,10 @@ export function ideaService(deps: Deps) {
     },
 
     async detalle(usuarioId: number, id: number) {
-      return aJson(await buscarPropia(usuarioId, id));
+      const idea = await buscarPropia(usuarioId, id);
+      const ahora = deps.reloj.ahora();
+      const recordatorios = (await recordatorioRepository.listarDeIdea(deps.pool, id)).map((f) => recordatorioAJson(f, ahora));
+      return { ...aJson(idea), recordatorios };
     },
   };
 }

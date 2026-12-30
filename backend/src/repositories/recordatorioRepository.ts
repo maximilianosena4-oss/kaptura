@@ -35,6 +35,31 @@ export const recordatorioRepository = {
     return (r.rowCount ?? 0) > 0;
   },
 
+  async listarDeIdea(db: Db, ideaId: number) {
+    const r = await db.query('SELECT * FROM recordatorios WHERE idea_id = $1 ORDER BY fecha_hora, id', [ideaId]);
+    return r.rows as RecordatorioFila[];
+  },
+
+  async buscar(db: Db, usuarioId: number, id: number): Promise<RecordatorioFila | undefined> {
+    const r = await db.query('SELECT * FROM recordatorios WHERE id = $1 AND usuario_id = $2', [id, usuarioId]);
+    return r.rows[0];
+  },
+
+  async borrar(db: Db, usuarioId: number, id: number) {
+    await db.query('DELETE FROM recordatorios WHERE id = $1 AND usuario_id = $2', [id, usuarioId]);
+  },
+
+  /** RN-22: próximos pendientes (no vencidos) del usuario, con el título de su idea. */
+  async proximos(db: Db, usuarioId: number, ahora: Date, cantidad: number) {
+    const r = await db.query(
+      `SELECT r.*, i.titulo AS idea_titulo FROM recordatorios r JOIN ideas i ON i.id = r.idea_id
+       WHERE r.usuario_id = $1 AND r.estado = 'pendiente' AND r.fecha_hora > $2
+       ORDER BY r.fecha_hora LIMIT $3`,
+      [usuarioId, ahora, cantidad],
+    );
+    return r.rows as (RecordatorioFila & { idea_titulo: string })[];
+  },
+
   async crear(db: Db, d: { ideaId: number; usuarioId: number; fechaHora: Date }, ahora: Date) {
     const r = await db.query(
       `INSERT INTO recordatorios (idea_id, usuario_id, fecha_hora, creado_en) VALUES ($1, $2, $3, $4) RETURNING *`,

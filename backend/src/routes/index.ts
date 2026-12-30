@@ -5,6 +5,7 @@ import { usuarioController } from '../controllers/usuarioController.js';
 import { sesionController } from '../controllers/sesionController.js';
 import { ideaController } from '../controllers/ideaController.js';
 import { recordatorioController } from '../controllers/recordatorioController.js';
+import { resumenController } from '../controllers/resumenController.js';
 
 export function crearRutas(deps: Deps) {
   const r = Router();
@@ -13,6 +14,7 @@ export function crearRutas(deps: Deps) {
   const sesion = sesionController(deps);
   const ideas = ideaController(deps);
   const recordatorios = recordatorioController(deps);
+  const resumen = resumenController(deps);
 
   // Públicas
   r.post('/usuarios', usuarios.registrar);
@@ -25,6 +27,8 @@ export function crearRutas(deps: Deps) {
   r.patch('/ideas/:id', auth, ideas.editar);
   r.post('/ideas/:id/estado', auth, ideas.cambiarEstado);
   r.post('/ideas/:id/recordatorios', auth, recordatorios.agregar);
+  r.delete('/recordatorios/:id', auth, recordatorios.borrar);
+  r.get('/resumen', auth, resumen.obtener);
 
   return r;
 }
